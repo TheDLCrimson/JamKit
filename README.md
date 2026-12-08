@@ -4,11 +4,11 @@ A Unity template for 96-hour game jams. Services, UI, feel and a data pipeline t
 
 Unity **6000.3.19f1**, URP, new Input System.
 
-Everything here was extracted from finished Unity projects rather than written speculatively, and then proven by building a small game with it. What survived that is in `Packages/com.crimson.jamkit`.
+The toolkit was extracted from finished Unity projects rather than written speculatively, then tested by building a small game with it. What survived that is in `Packages/com.crimson.jamkit`.
 
 ## What you get
 
-**Core services.** `EventBus` (static, type-keyed), `Singleton<T>`, `GameState`, `SaveService`, `AudioService` (pooled SFX ring plus crossfaded music), `SceneLoader`, and a `Bootstrap` that wakes them in a fixed order. Exactly four singletons, by design; everything else is inspector references.
+**Core services.** `EventBus` (static, type-keyed), `Singleton<T>`, `GameState`, `SaveService`, `AudioService` (pooled SFX ring plus crossfaded music), `SceneLoader`, and a `Bootstrap` that wakes them in a fixed order. Bootstrap owns exactly four global singletons, by design; apart from a per-scene `UIBlockerStack`, everything else is wired through the inspector.
 
 **UI.** `UIBlockerStack` for pause menus and dialogs that nest correctly, `UIScreenEffects` for fades, `UIPanelAnimator` for tweened panels.
 
@@ -37,14 +37,14 @@ Then read `Packages/com.crimson.jamkit/Documentation~/README.md`. It is the prac
 
 ### Try the modules
 
-`InteractionKit` is already installed. Open `Assets/InteractionKit/Demo/InteractionKit_Showcase.unity` and press Play - an eight-station showcase covering every recipe the kit supports - button opens door, three breakers into an AND gate, momentary pulse latch, one-way commit, power gating, socket and carryable, trigger zone, inverted gate. WASD and mouse, hold **E** to interact, **F** to carry.
+`InteractionKit` is already installed. Open `Assets/InteractionKit/Demo/InteractionKit_Showcase.unity` and press Play - an eight-station showcase of the main recipes: button opens door, three breakers into an AND gate, momentary pulse latch, one-way commit, power gating, socket and carryable, trigger zone, inverted gate. WASD and mouse, hold **E** to interact, **F** to carry.
 
 Other modules install by copying their folder out of `Modules~` into `Assets/`; each module's README covers its own setup.
 
 ## Sample scenes
 
 | Scene | In build | What it shows |
-|---|---|---|
+| --- | --- | --- |
 | `Boot` | yes | Service bootstrap and the handoff to Menu |
 | `Menu` | yes | Main menu on the blocker stack |
 | `Game` | yes | A small key-and-door game built toolkit-only |
